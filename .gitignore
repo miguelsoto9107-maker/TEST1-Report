@@ -1,0 +1,15 @@
+# Archivo de configuración con contraseñas (NUNCA subir esto)
+.env
+
+# Carpeta de reportes descargados
+reportes/
+
+# Archivo de log
+servicio_reportes.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
