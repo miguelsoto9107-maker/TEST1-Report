@@ -1,0 +1,9 @@
+config.yaml
+.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+*.egg-info/

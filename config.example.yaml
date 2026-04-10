@@ -1,0 +1,64 @@
+# Ticket Triage Agent Configuration
+# Copy this file to config.yaml and fill in your values.
+
+# Board integration (currently supports Jira)
+board:
+  provider: jira
+  jira:
+    base_url: https://your-company.atlassian.net
+    email: your-email@company.com
+    api_token: your-jira-api-token
+    project_key: SUP  # Your support project key
+
+# Ticket classification
+# Labels or issue types that identify "insight" / "product gap" tickets
+insight_filters:
+  labels:
+    - insight
+    - product-gap
+    - feature-request
+  issue_types:
+    - Insight
+    - Product Gap
+
+# Labels or issue types that identify support/escalation tickets
+support_filters:
+  labels: []
+  issue_types:
+    - Bug
+    - Support
+    - Escalation
+    - Task
+
+# Escalation quality rules
+quality:
+  # Minimum character count for a ticket description to be considered adequate
+  min_description_length: 100
+  # Required fields that must be populated (Jira custom field IDs or standard fields)
+  required_fields:
+    - description
+    - priority
+  # Keywords expected in well-written escalation tickets
+  expected_sections:
+    - steps to reproduce
+    - expected behavior
+    - actual behavior
+
+# Slack integration
+slack:
+  # Webhook URL for the support team channel
+  support_channel_webhook: https://hooks.slack.com/services/YOUR/SUPPORT/WEBHOOK
+  # Webhook URL for the product team channel
+  product_channel_webhook: https://hooks.slack.com/services/YOUR/PRODUCT/WEBHOOK
+
+# Claude API (for AI-powered analysis)
+anthropic:
+  api_key: your-anthropic-api-key
+  model: claude-sonnet-4-20250514
+
+# Report settings
+report:
+  # Default lookback period in days
+  default_period_days: 7
+  # Timezone for report timestamps
+  timezone: America/New_York
